@@ -1,0 +1,34 @@
+{
+  "model_name": "random_forest",
+  "model_version": "1.0",
+  "mlflow_run_id": "16b668ab72144adf9285fecf8d35ecf0",
+  "pollutant": "NO2",
+  "target_column": "NO2(GT)",
+  "unit": "µg/m³",
+  "forecast_horizon_hours": 24,
+  "n_history_required": 25,
+  "features": [
+    "value_t",
+    "lag_1",
+    "lag_3",
+    "lag_6",
+    "lag_12",
+    "lag_24",
+    "roll_mean_3",
+    "roll_mean_6",
+    "roll_mean_12",
+    "roll_mean_24",
+    "roll_std_24",
+    "hour",
+    "dayofweek"
+  ],
+  "trained_at": "2026-12-08T12:06:31",
+  "train_period": [
+    "2004-03-11 18:00:00",
+    "2005-02-17 03:00:00"
+  ],
+  "test_period": [
+    "2005-02-17 04:00:00",
+    "2005-04-03 14:00:00"
+  ]
+}

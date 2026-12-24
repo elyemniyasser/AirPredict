@@ -1,0 +1,10 @@
+# Dépendances MINIMALES pour servir le modèle (image Docker de l'API).
+# Les versions de scikit-learn / numpy / pandas doivent être IDENTIQUES à celles
+# utilisées pour entraîner model.pkl, sinon le fichier pickle peut ne pas se charger.
+fastapi==0.165.2
+uvicorn[standard]==0.56.0
+pydantic==2.14.4
+pandas==3.1.2
+numpy==2.5.5
+scikit-learn==1.9.1
+joblib==1.6.0

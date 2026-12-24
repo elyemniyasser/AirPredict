@@ -1,0 +1,20 @@
+# Lancer tout le backend en une commande, depuis le dossier AirPredict/ :
+#   docker compose up --build
+services:
+  api:
+    build: ./backend
+    image: airpredict-api:1.0
+    container_name: airpredict-api
+    ports:
+      - "8000:8000"
+    environment:
+      - CORS_ORIGINS=*
+      # Alertes SMS : valeurs lues dans le fichier .env (voir .env.example)
+      - INFOBIP_BASE_URL=${INFOBIP_BASE_URL:-}
+      - INFOBIP_API_KEY=${INFOBIP_API_KEY:-}
+      - INFOBIP_SENDER=${INFOBIP_SENDER:-}
+    volumes:
+      - alerts:/app/data
+    restart: unless-stopped
+volumes:
+  alerts:

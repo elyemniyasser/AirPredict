@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+mlruns/
+tests/
+scripts/
+ml/train.py
+ml/explore.py
+ml/evaluate.py
+models/*.png
+models/metrics_report.md
+requirements.txt

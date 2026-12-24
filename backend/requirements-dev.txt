@@ -1,0 +1,4 @@
+# Environnement local de la Personne B = API + outils de test
+-r requirements-api.txt
+pytest
+httpx

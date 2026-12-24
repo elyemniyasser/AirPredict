@@ -1,0 +1,1 @@
+{"pollutant":"NO2","predicted_value":150.33,"forecast_horizon_hours":24,"unit":"µg/m³","model_version":"1.0","model_name":"random_forest","last_observation_timestamp":"2005-04-04T14:00:00","last_observed_value":168.0,"forecast_timestamp":"2005-04-05T14:00:00","air_quality":"Mauvais"}

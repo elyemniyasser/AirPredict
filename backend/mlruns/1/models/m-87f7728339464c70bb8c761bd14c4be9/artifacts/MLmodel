@@ -1,0 +1,43 @@
+artifact_path: file:C:/Users/oumai/OneDrive/Bureau/AirPredict/backend/mlruns/1/models/m-87f7728339464c70bb8c761bd14c4be9/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.12.10
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: cloudpickle
+    sklearn_version: 1.9.1
+    skops_trusted_types: null
+is_signature_from_type_hint: false
+mlflow_version: 3.18.0
+model_id: m-87f7728339464c70bb8c761bd14c4be9
+model_size_bytes: 25866362
+model_uuid: m-87f7728339464c70bb8c761bd14c4be9
+prompts: null
+run_id: 16b668ab72144adf9285fecf8d35ecf0
+saved_input_example_info:
+  artifact_path: input_example.json
+  pandas_orient: split
+  serving_input_path: serving_input_example.json
+  type: dataframe
+signature:
+  inputs: '[{"type": "double", "name": "value_t", "required": true}, {"type": "double",
+    "name": "lag_1", "required": true}, {"type": "double", "name": "lag_3", "required":
+    true}, {"type": "double", "name": "lag_6", "required": true}, {"type": "double",
+    "name": "lag_12", "required": true}, {"type": "double", "name": "lag_24", "required":
+    true}, {"type": "double", "name": "roll_mean_3", "required": true}, {"type": "double",
+    "name": "roll_mean_6", "required": true}, {"type": "double", "name": "roll_mean_12",
+    "required": true}, {"type": "double", "name": "roll_mean_24", "required": true},
+    {"type": "double", "name": "roll_std_24", "required": true}, {"type": "integer",
+    "name": "hour", "required": true}, {"type": "integer", "name": "dayofweek", "required":
+    true}]'
+  outputs: '[{"type": "double", "required": true}]'
+  params: null
+type_hint_from_example: false
+utc_time_created: '2026-12-08 12:05:58.149685'

@@ -1,0 +1,92 @@
+AIRPREDICT - SETUP INSTRUCTIONS
+
+For the person: open the cloned project folder in Claude Code and say:
+"Read instructions.txt and set up the project. The .env file is at <path where you saved it>."
+
+Everything below is for Claude (it can also be followed by hand).
+
+GENERAL RULE: before installing, copying, creating or starting anything, check
+whether it already exists. If it is there and works, keep it and skip that
+step. Never overwrite or reinstall something without asking the user.
+
+
+1. WHAT IS MISSING FROM THE REPO
+
+- .env (secret, sent privately by the project owner). Only needed for SMS alerts.
+- frontend-web/node_modules/ : recreated by npm install (step 4).
+- Python virtual environments : not needed to run the app, Docker handles Python.
+
+Already included: the trained model, the dataset and the MLflow history.
+No need to download data or retrain.
+
+
+2. WHAT MUST BE INSTALLED
+
+- Docker Desktop, installed and running     check: docker compose version
+- Node.js 22.12 or newer                    check: node -v
+Run both checks first. If a tool is already there in a suitable version, do not
+reinstall it. If one is missing or too old, ask the user before installing it.
+
+
+3. PUT THE .env FILE IN PLACE
+
+- First check if .env already exists in the project root. If it does, do not
+  overwrite it: check that it has the expected keys below, and ask the user
+  before replacing it.
+- .env.example is only a template with no API key. It is normal that it is in
+  the repo. Leave it there, and do not rename it or use it as the real .env.
+- If .env is missing, ask the user where the file is if they did not say.
+- Copy it to the project root, next to docker-compose.yml. The name must be
+  exactly ".env" (not "env", ".env.txt" or "env.txt").
+- Do not put it in backend/ or frontend-web/.
+- Expected keys: INFOBIP_BASE_URL, INFOBIP_API_KEY, INFOBIP_SENDER.
+- Never print its values, commit it, or remove .env from .gitignore.
+  Check that it is ignored: git check-ignore .env   (must print .env)
+- If INFOBIP_BASE_URL is still "xxxxx.api.infobip.com", that is the example
+  value: tell the user to ask the owner for the real one. SMS will not work
+  until then.
+- No .env? Continue anyway: only the SMS alerts will be unavailable.
+
+
+4. LAUNCH THE APP
+
+First check what already exists:
+- Backend already running? docker compose ps, and open the /health link below.
+- Website already running? Open http://localhost:5173
+- frontend-web/node_modules/ already there? Skip npm install, unless
+  npm run dev fails because of a missing package.
+
+Backend, from the project root:
+    docker compose up --build -d
+Check: http://localhost:8000/health must respond.
+API documentation: http://localhost:8000/docs
+
+Website, in a second terminal:
+    cd frontend-web
+    npm install        (skip if node_modules/ already exists)
+    npm run dev
+Open http://localhost:5173
+
+Ports 8000 and 5173 must be free.
+If .env is added or changed later, run "docker compose up -d" again.
+To stop the backend: docker compose down
+
+
+5. OPTIONAL (only if the user asks)
+
+These need Python 3.12 and a virtual environment. Check python --version and
+whether .venv/ already exists. If not, create it with python -m venv .venv.
+Then activate it.
+
+- Backend tests, from backend/:
+    pip install -r requirements-dev.txt
+    python -m pytest
+
+- MLflow history, from the project root:
+    pip install -r backend/requirements.txt
+    mlflow ui --backend-store-uri sqlite:///mlflow.db
+  Open http://localhost:5000
+
+- Retrain, from backend/ (same packages as MLflow):
+    python -m ml.train
+  Warning: this overwrites files in backend/models/. Ask the user first.

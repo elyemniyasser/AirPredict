@@ -22,6 +22,7 @@ RUN pip install -r requirements-api.txt
 COPY ml/__init__.py ml/preprocessing.py ./ml/
 COPY app/ ./app/
 COPY models/model.pkl models/model_info.json models/metrics.json models/sample_history.json ./models/
+COPY models/h2o/metrics.json ./models/h2o/
 
 # 6. Sécurité : on n'exécute pas le serveur en root
 RUN useradd --create-home appuser && mkdir data && chown appuser data

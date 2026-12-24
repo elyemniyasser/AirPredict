@@ -3,7 +3,14 @@ import { formatDay, formatNumber, modelName, toMs } from './format'
 function Results({ metrics, info }) {
   const best = metrics.results[metrics.best_model].test
   const baseline = metrics.results.baseline_last_value.test
+  const h2oKey = Object.keys(metrics.results).find((key) => key.startsWith('h2o_'))
+  const h2o = metrics.results[h2oKey]
   const gain = Math.round((1 - best.rmse / baseline.rmse) * 100)
+  const bars = [
+    { label: modelName(metrics.best_model), scores: best },
+    ...(h2o ? [{ label: 'H2O AutoML', scores: h2o.test, color: 'h2o' }] : []),
+    { label: 'Dernière valeur connue', scores: baseline, color: 'naive' },
+  ]
   const cards = [
     { key: 'mae', name: 'MAE', help: 'Erreur moyenne, plus bas = mieux', digits: 1, unit: metrics.unit },
     { key: 'rmse', name: 'RMSE', help: 'Pénalise les grosses erreurs, plus bas = mieux', digits: 1, unit: metrics.unit },
@@ -20,16 +27,16 @@ function Results({ metrics, info }) {
       </div>
       <div className="metrics">
         {cards.map(({ key, name, help, digits, unit }) => {
-          const top = Math.max(best[key], baseline[key])
+          const top = Math.max(...bars.map(({ scores }) => scores[key]))
           return (
             <article key={key}>
               <h3>{name}</h3>
               <p className="metric-value">{formatNumber(best[key], digits)} <small>{unit}</small></p>
               <p className="metric-help">{help}</p>
-              {[[modelName(metrics.best_model), best[key]], ['Dernière valeur connue', baseline[key]]].map(([label, v], i) => (
+              {bars.map(({ label, scores, color }) => (
                 <div className="compare" key={label}>
-                  <span>{label}</span><span>{formatNumber(v, digits)}</span>
-                  <i className={i ? 'naive' : undefined} style={{ '--w': Math.max(v / top, 0) }} />
+                  <span>{label}</span><span>{formatNumber(scores[key], digits)}</span>
+                  <i className={color} style={{ '--w': Math.max(scores[key] / top, 0) }} />
                 </div>
               ))}
             </article>
@@ -50,6 +57,12 @@ function Results({ metrics, info }) {
           </tbody>
         </table>
       </div>
+      {h2o && (
+        <p className="metric-help">
+          H2O AutoML est affiché à titre de comparaison et ne sert pas aux prévisions. Sur la période de test, sa RMSE est
+          de {formatNumber(h2o.test.rmse, 2)} contre {formatNumber(best.rmse, 2)} pour {modelName(metrics.best_model)}.
+        </p>
+      )}
     </section>
   )
 }

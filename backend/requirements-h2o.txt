@@ -1,0 +1,5 @@
+# Comparaison H2O AutoML (python -m ml.train_h2o). Nécessite Java 17.
+# Séparé de requirements-api.txt : l'image Docker n'a pas besoin de H2O.
+-r requirements.txt
+# Dernière version open source : à partir de 3.48, H2O exige une licence payante.
+h2o==3.46.0.12

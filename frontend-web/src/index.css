@@ -129,6 +129,7 @@ h1 .verdict i { position: absolute; inset: auto 0 0; height: .1em; border-radius
 .compare { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; margin-top: 12px; font-size: .95rem; }
 .compare i { grid-column: 1 / -1; height: 10px; border-radius: 3px; background: var(--blue); transform: scaleX(var(--w)); transform-origin: left; }
 .compare .naive { background: #b3bfcc; }
+.compare .h2o { background: #0e9384; }
 .table-wrap { margin-top: 56px; overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 caption { padding-bottom: 12px; text-align: left; color: var(--muted); }

@@ -1,0 +1,32 @@
+{
+  "model": "h2o_gbm",
+  "h2o_version": "3.46.0.12",
+  "n_models": 48,
+  "params": {
+    "ntrees": 45,
+    "max_depth": 5,
+    "min_rows": 15.0,
+    "nbins": 20,
+    "nbins_cats": 1024,
+    "nbins_top_level": 1024,
+    "sample_rate": 0.7,
+    "col_sample_rate_per_tree": 0.7,
+    "col_sample_rate_change_per_level": 1.0,
+    "min_split_improvement": 0.0001,
+    "histogram_type": "UniformAdaptive",
+    "seed": 60,
+    "learn_rate": 0.1,
+    "learn_rate_annealing": 1.0,
+    "col_sample_rate": 0.7
+  },
+  "val": {
+    "mae": 33.15283880830281,
+    "rmse": 43.72820595344908,
+    "r2": 0.3396140670476332
+  },
+  "test": {
+    "mae": 25.38988636025343,
+    "rmse": 32.38133487912754,
+    "r2": 0.5740032637888702
+  }
+}

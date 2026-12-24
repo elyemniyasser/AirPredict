@@ -54,6 +54,15 @@ def test_metrics(client):
     assert {"mae", "rmse", "r2"} <= set(results["random_forest"]["test"])
 
 
+def test_metrics_include_h2o_comparison(client):
+    """H2O apparaît dans la comparaison, mais le modèle servi reste le Random Forest."""
+    body = client.get("/metrics").json()
+    h2o = [r for name, r in body["results"].items() if name.startswith("h2o_")]
+    assert len(h2o) == 1
+    assert {"mae", "rmse", "r2"} <= set(h2o[0]["val"])
+    assert body["best_model"] == "random_forest"
+
+
 # ---------- Prédiction : cas valides ----------
 
 def test_predict_ok(client):

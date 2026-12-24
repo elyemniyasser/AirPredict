@@ -43,5 +43,8 @@ const MODEL_NAMES = {
   random_forest: 'Random Forest',
   gradient_boosting: 'Gradient Boosting',
   baseline_last_value: 'Dernière valeur connue',
+  h2o_gbm: 'H2O AutoML (Gradient Boosting)',
+  h2o_drf: 'H2O AutoML (Random Forest)',
+  h2o_glm: 'H2O AutoML (modèle linéaire)',
 }
 export const modelName = (key) => MODEL_NAMES[key] ?? key

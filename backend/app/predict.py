@@ -73,6 +73,10 @@ class ModelService:
             self.info = read_json(self.models_dir / "model_info.json")
             self.info["unit"] = "µg/m³"  # corrige un éventuel souci d'encodage du fichier
             self.metrics = read_json(self.models_dir / "metrics.json")
+            h2o_path = self.models_dir / "h2o" / "metrics.json"   # comparaison facultative (ml/train_h2o.py)
+            if h2o_path.exists():
+                h2o = read_json(h2o_path)
+                self.metrics[h2o["model"]] = {"val": h2o["val"], "test": h2o["test"]}
             sample_path = self.models_dir / "sample_history.json"
             self.sample = read_json(sample_path) if sample_path.exists() else None
             self.load_error = None

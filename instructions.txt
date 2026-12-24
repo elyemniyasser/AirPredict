@@ -16,7 +16,8 @@ step. Never overwrite or reinstall something without asking the user.
 - frontend-web/node_modules/ : recreated by npm install (step 4).
 - Python virtual environments : not needed to run the app, Docker handles Python.
 
-Already included: the trained model, the dataset and the MLflow history.
+Already included: the trained model, the dataset, the MLflow history and the
+H2O AutoML scores (backend/models/h2o/).
 No need to download data or retrain.
 
 
@@ -66,6 +67,7 @@ Website, in a second terminal:
     npm install        (skip if node_modules/ already exists)
     npm run dev
 Open http://localhost:5173
+Model comparison, including H2O AutoML: http://localhost:5173/#modele
 
 Ports 8000 and 5173 must be free.
 If .env is added or changed later, run "docker compose up -d" again.
@@ -90,3 +92,13 @@ Then activate it.
 - Retrain, from backend/ (same packages as MLflow):
     python -m ml.train
   Warning: this overwrites files in backend/models/. Ask the user first.
+
+- H2O AutoML comparison, from backend/ (also needs Java 17, check: java -version):
+    pip install -r requirements-h2o.txt        (about 270 MB)
+    python -m ml.train_h2o                     (search limited to 10 minutes)
+  Then, from the project root, to show the new scores in the app:
+    docker compose up --build -d
+  H2O is only a comparison: forecasts still come from backend/models/model.pkl,
+  which this script does not change. It overwrites backend/models/h2o/ and adds
+  a run to mlflow.db.
+  Keep h2o==3.46.0.12: from version 3.48, H2O requires a license.

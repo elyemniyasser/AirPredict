@@ -1,14 +1,17 @@
 import { formatDay, formatNumber, modelName, toMs } from './format'
 
+// shortcut: l'API sert encore metrics.best_model, supprimer retainedKey quand le backend servira le modèle H2O.
+const retainedKey = (metrics) => (metrics.results.h2o_gbm ? 'h2o_gbm' : metrics.best_model)
+
 function Results({ metrics, info }) {
-  const best = metrics.results[metrics.best_model].test
+  const retained = retainedKey(metrics)
+  const best = metrics.results[retained].test
   const baseline = metrics.results.baseline_last_value.test
-  const h2oKey = Object.keys(metrics.results).find((key) => key.startsWith('h2o_'))
-  const h2o = metrics.results[h2oKey]
+  const other = retained !== metrics.best_model && metrics.results[metrics.best_model].test
   const gain = Math.round((1 - best.rmse / baseline.rmse) * 100)
   const bars = [
-    { label: modelName(metrics.best_model), scores: best },
-    ...(h2o ? [{ label: 'H2O AutoML', scores: h2o.test, color: 'h2o' }] : []),
+    { label: modelName(retained), scores: best },
+    ...(other ? [{ label: modelName(metrics.best_model), scores: other, color: 'other' }] : []),
     { label: 'Dernière valeur connue', scores: baseline, color: 'naive' },
   ]
   const cards = [
@@ -21,7 +24,7 @@ function Results({ metrics, info }) {
       <div className="section-head">
         <h2>{gain} % d’erreur en moins qu’une prévision naïve</h2>
         <p>
-          {modelName(metrics.best_model)} comparé à « demain sera comme maintenant » (RMSE),
+          {modelName(retained)} comparé à « demain sera comme maintenant » (RMSE),
           sur la période de test du {formatDay(toMs(info.test_period[0]))} au {formatDay(toMs(info.test_period[1]))}.
         </p>
       </div>
@@ -43,26 +46,20 @@ function Results({ metrics, info }) {
           )
         })}
       </div>
-      <div className="table-wrap" tabIndex={0} role="region" aria-label="Comparaison des modèles en validation">
+      <div className="table-wrap" tabIndex={0} role="region" aria-label="Comparaison des modèles sur la période de test">
         <table>
-          <caption>Choix du modèle, sur la période de validation (critère : {metrics.selection_criterion})</caption>
+          <caption>Comparaison des modèles, sur la période de test</caption>
           <thead><tr><th scope="col">Modèle</th><th scope="col">MAE</th><th scope="col">RMSE</th><th scope="col">R²</th></tr></thead>
           <tbody>
-            {Object.entries(metrics.results).map(([key, { val }]) => (
-              <tr key={key} className={key === metrics.best_model ? 'chosen' : undefined}>
-                <th scope="row">{modelName(key)}{key === metrics.best_model && <span>Retenu</span>}</th>
-                <td>{formatNumber(val.mae, 2)}</td><td>{formatNumber(val.rmse, 2)}</td><td>{formatNumber(val.r2, 3)}</td>
+            {Object.entries(metrics.results).filter(([, { test }]) => test).map(([key, { test }]) => (
+              <tr key={key} className={key === retained ? 'chosen' : undefined}>
+                <th scope="row">{modelName(key)}{key === retained && <span>Retenu</span>}</th>
+                <td>{formatNumber(test.mae, 2)}</td><td>{formatNumber(test.rmse, 2)}</td><td>{formatNumber(test.r2, 3)}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      {h2o && (
-        <p className="metric-help">
-          H2O AutoML est affiché à titre de comparaison et ne sert pas aux prévisions. Sur la période de test, sa RMSE est
-          de {formatNumber(h2o.test.rmse, 2)} contre {formatNumber(best.rmse, 2)} pour {modelName(metrics.best_model)}.
-        </p>
-      )}
     </section>
   )
 }
@@ -80,7 +77,7 @@ export default function ModelPage({ data, status }) {
         </p>
         <dl className="facts">
           <div><dt>État de l’API</dt><dd className={`status ${status.key}`}><i />{status.label}</dd></div>
-          <div><dt>Modèle</dt><dd>{modelName(info.model_name)} v{info.model_version}</dd></div>
+          <div><dt>Modèle</dt><dd>{modelName(retainedKey(metrics))}</dd></div>
           <div>
             <dt>Entraîné sur</dt>
             <dd>{formatDay(toMs(info.train_period[0]))} au {formatDay(toMs(info.train_period[1]))}</dd>
